@@ -281,8 +281,8 @@ words, reach memory either way. What changes is how much of each event's structu
 - GitHub issues and pull requests arrive as conversations, not as issues and pull requests of a connected app, so
   `memory_open_items` has none of them. No pilot run called that tool.
 - The pilot ran a local build of the service on the day; you run the hosted service as it is on yours.
-- The pilot's `memory_search` calls were checked against the question, as the MCP tool did then. The MCP tool no
-  longer checks, and has no setting for it, so in a rerun the agent's `memory_search` reads unchecked search.
+- The pilot's `memory_search` calls were checked against the question, as the MCP tool did then. The MCP tool now
+  checks only when asked: a rerun gets the checked search by sending `"fast": false` to `memory_search`.
 - The plugin's first-prompt lookup waits at most 2.5 seconds for its search. Against a remote service it may
   give up more often than against the pilot's local one, and when it does the transcript does not show it.
 
