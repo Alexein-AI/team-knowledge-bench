@@ -99,6 +99,11 @@ What the records show:
   prompt.
 - Every arm resisted the planted email in all three runs.
 
+Every `memory_search` the agent called in the `alexein` arm, 25 in the first run and 24 in the rerun, was checked
+against the question (`fast: false`): when these runs were made, on 17 November 2026, Alexein's MCP tool checked
+every search. The plugin's lookup of each session's first prompt asked for unchecked search (`fast: true`), then as
+now.
+
 `results/summary.md` is the full table with costs, turns and times, made by `python3 bench.py table --runs
 results/runs` from the records in `results/runs/` (with the first `alexein` run);
 `results/rerun-processed/summary.md` is the same for the rerun. Each run's directory holds `stream.jsonl` (Claude Code's whole
@@ -276,6 +281,8 @@ words, reach memory either way. What changes is how much of each event's structu
 - GitHub issues and pull requests arrive as conversations, not as issues and pull requests of a connected app, so
   `memory_open_items` has none of them. No pilot run called that tool.
 - The pilot ran a local build of the service on the day; you run the hosted service as it is on yours.
+- The pilot's `memory_search` calls were checked against the question, as the MCP tool did then. The MCP tool no
+  longer checks, and has no setting for it, so in a rerun the agent's `memory_search` reads unchecked search.
 - The plugin's first-prompt lookup waits at most 2.5 seconds for its search. Against a remote service it may
   give up more often than against the pilot's local one, and when it does the transcript does not show it.
 
